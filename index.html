@@ -20,6 +20,8 @@
       --text-muted: #a1a1aa;
       --emerald: #34d399;
       --emerald-bg: rgba(52, 211, 153, 0.12);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
     }
 
     * {
@@ -39,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient floating orbs */
     body::before, body::after {
       content: "";
       position: fixed;
@@ -71,10 +72,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .brand {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    .brand { text-align: center; margin-bottom: 24px; }
 
     .brand-icon {
       display: inline-flex;
@@ -86,7 +84,7 @@
       background: rgba(167, 139, 250, 0.12);
       border: 1px solid rgba(167, 139, 250, 0.25);
       font-size: 1.4rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       box-shadow: 0 0 20px var(--accent-glow);
     }
 
@@ -100,12 +98,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-top: 4px;
-    }
-
+    .subtitle { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
     .hidden { display: none !important; }
 
     button {
@@ -122,11 +115,7 @@
       box-shadow: 0 4px 15px var(--accent-glow);
     }
 
-    button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(167, 139, 250, 0.5);
-    }
-
+    button:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(167, 139, 250, 0.5); }
     button:active { transform: translateY(0); }
 
     button.secondary {
@@ -135,9 +124,13 @@
       border: 1px solid var(--glass-border);
       box-shadow: none;
     }
+    button.secondary:hover { background: rgba(255, 255, 255, 0.11); }
 
-    button.secondary:hover {
-      background: rgba(255, 255, 255, 0.11);
+    button.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      box-shadow: none;
     }
 
     button.pill-btn {
@@ -165,8 +158,6 @@
       box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
     }
 
-    input::placeholder, textarea::placeholder { color: #52525b; }
-
     .divider {
       display: flex;
       align-items: center;
@@ -177,15 +168,10 @@
       text-transform: uppercase;
       margin: 22px 0;
     }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px solid var(--glass-border);
-    }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--glass-border); }
     .divider::before { margin-right: 12px; }
     .divider::after { margin-left: 12px; }
 
-    /* Room Header */
     .room-header {
       display: flex;
       justify-content: space-between;
@@ -194,16 +180,10 @@
       border: 1px solid var(--glass-border);
       padding: 10px 14px;
       border-radius: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .room-tag {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .room-tag { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
 
     .room-code {
       font-family: 'JetBrains Mono', monospace;
@@ -215,32 +195,19 @@
       border-radius: 8px;
     }
 
-    /* Setup Card */
     .card-box {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--glass-border);
       border-radius: 20px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .label-text {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-      font-weight: 500;
-    }
-
-    .inline-group {
-      display: flex;
-      gap: 8px;
-    }
-
+    .label-text { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; display: block; font-weight: 500; }
+    .inline-group { display: flex; gap: 8px; }
     .inline-group input { margin-bottom: 0; }
     .inline-group button { width: auto; padding: 0 20px; white-space: nowrap; }
 
-    /* Status Pill */
     .status-banner {
       display: flex;
       align-items: center;
@@ -250,7 +217,6 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--glass-border);
       font-size: 0.84rem;
-      margin-bottom: 12px;
     }
 
     .status-banner.synced {
@@ -268,56 +234,16 @@
       margin-right: 8px;
       box-shadow: 0 0 8px #fbbf24;
     }
-    .status-banner.synced .dot {
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
+    .status-banner.synced .dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
 
-    .pass-chip {
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 4px 10px;
-      border-radius: 8px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Segmented Tabs */
-    .tabs {
-      display: flex;
-      background: var(--input-bg);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      margin-bottom: 14px;
-    }
-
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 9px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab.active {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
-    }
-
-    /* Chat Feed */
     .chat-box {
       background: var(--input-bg);
       border: 1px solid var(--glass-border);
       border-radius: 20px;
       padding: 14px;
-      height: 220px;
+      height: 240px;
       overflow-y: auto;
-      margin-top: 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -326,12 +252,7 @@
     .chat-box::-webkit-scrollbar { width: 5px; }
     .chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
 
-    .empty-state {
-      margin: auto;
-      text-align: center;
-      color: #52525b;
-      font-size: 0.84rem;
-    }
+    .empty-state { margin: auto; text-align: center; color: #52525b; font-size: 0.84rem; }
 
     .msg {
       background: rgba(255, 255, 255, 0.04);
@@ -341,6 +262,8 @@
       animation: fadeUp 0.25s ease-out;
     }
 
+    .msg.mine { border-color: rgba(167, 139, 250, 0.25); }
+
     .msg-top {
       display: flex;
       justify-content: space-between;
@@ -349,8 +272,6 @@
       font-size: 0.75rem;
       color: var(--text-muted);
     }
-
-    .msg-actions { display: flex; gap: 6px; }
 
     .cipher-text {
       font-family: 'JetBrains Mono', monospace;
@@ -363,10 +284,17 @@
     .plain-text {
       margin-top: 8px;
       padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
       color: var(--emerald);
       font-weight: 500;
       font-size: 0.95rem;
+    }
+
+    .burned-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #71717a;
+      font-style: italic;
     }
 
     .toast {
@@ -385,10 +313,7 @@
       transition: all 0.3s ease;
       box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -397,7 +322,7 @@
   <div class="brand">
     <div class="brand-icon">⏳</div>
     <h1>SecretClock</h1>
-    <div class="subtitle">Private ephemeral messaging</div>
+    <div class="subtitle">Live burn-after-reading chat</div>
   </div>
 
   <!-- SCREEN 1: LOBBY -->
@@ -412,11 +337,14 @@
   <div id="roomScreen" class="hidden">
     <div class="room-header">
       <div class="room-tag">Room <span class="room-code" id="displayRoomCode"></span></div>
-      <button class="secondary pill-btn" onclick="leaveRoom()">Leave</button>
+      <div style="display:flex; gap:6px;">
+        <button class="secondary pill-btn" onclick="copyInviteLink()">Invite</button>
+        <button class="secondary pill-btn" onclick="leaveRoom()">Leave</button>
+      </div>
     </div>
 
     <!-- Step 1: Secret Number -->
-    <div class="card-box">
+    <div class="card-box" id="secretSetupBox">
       <label class="label-text">Your Daily Secret Number (2 – 96)</label>
       <div class="inline-group">
         <input type="number" id="secretInput" min="2" max="96" placeholder="Pick a number..." />
@@ -424,64 +352,51 @@
       </div>
     </div>
 
-    <!-- Step 2: Connection & Chat -->
+    <!-- Step 2: Live Sync & Chat -->
     <div id="workspace" class="hidden">
-      <div class="card-box">
-        <div class="status-banner" id="statusBanner">
-          <div><span class="dot"></span><span id="statusText">Waiting for friend's pass</span></div>
-          <span class="pass-chip" title="Your Room Pass">Pass: <span id="myPassDisplay">-</span></span>
-        </div>
-
-        <label class="label-text">Friend's Room Pass</label>
-        <input type="number" id="friendPassInput" placeholder="Paste friend's pass number..." oninput="syncConnection()" style="margin-bottom: 10px;" />
-        <button class="secondary pill-btn" style="width: 100%; padding: 10px;" onclick="copyInviteLink()">✨ Copy Invite Link for Friend</button>
+      <div class="status-banner" id="statusBanner" style="margin-bottom: 14px;">
+        <div><span class="dot"></span><span id="statusText">Waiting for friend to join...</span></div>
       </div>
 
-      <!-- Mode Switcher -->
-      <div class="tabs">
-        <div class="tab active" id="tabSend" onclick="switchTab('send')">Write & Lock</div>
-        <div class="tab" id="tabReceive" onclick="switchTab('receive')">Unlock Received</div>
-      </div>
-
-      <!-- Write Panel -->
-      <div id="sendPanel">
-        <textarea id="messageInput" rows="2" placeholder="Write something secret..."></textarea>
-        <button onclick="lockAndSend()">Lock & Send</button>
-      </div>
-
-      <!-- Receive Panel -->
-      <div id="receivePanel" class="hidden">
-        <textarea id="cipherPasteInput" rows="2" placeholder="Paste scrambled message from friend..."></textarea>
-        <button onclick="addReceivedMessage()">Add to Feed</button>
-      </div>
-
-      <!-- Feed -->
+      <!-- Live Feed -->
       <div class="chat-box" id="chatBox">
-        <div class="empty-state">Messages are locked until unlocked by you.</div>
+        <div class="empty-state">Messages appear live and can only be unlocked once.</div>
       </div>
+
+      <!-- Send Box -->
+      <textarea id="messageInput" rows="2" placeholder="Write a secret message..."></textarea>
+      <button onclick="lockAndSend()">Lock & Send</button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast">Copied to clipboard</div>
+<div class="toast" id="toast">Copied</div>
 
 <script>
+  // ⚠️ PASTE YOUR FIREBASE REALTIME DATABASE URL BELOW (no trailing slash)
+  const FIREBASE_DB_URL = "https://secret-chat-f7c40-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
   const N = 97;
   const G = 5;
+  const myUserId = "user_" + Math.random().toString(36).substring(2, 9);
+
   let roomCode = "";
   let mySecret = null;
   let myPass = null;
+  let friendPass = null;
   let sharedKey = null;
-  let messages = [];
+  let pollInterval = null;
+
+  // Local tracking for one-time unlocks
+  let currentlyUnlockedId = null;
+  let burnedMessageIds = new Set();
 
   window.onload = () => {
     const params = new URLSearchParams(window.location.search);
     const r = params.get("room");
-    const p = params.get("pass");
-    if (r) {
+    if (r && r.length === 4) {
       roomCode = r.toUpperCase();
       enterRoomUI();
-      if (p) document.getElementById("friendPassInput").value = p;
     }
   };
 
@@ -526,11 +441,16 @@
   }
 
   function leaveRoom() {
+    if (pollInterval) clearInterval(pollInterval);
     window.history.replaceState({}, document.title, window.location.pathname);
     location.reload();
   }
 
-  function lockSecret() {
+  async function lockSecret() {
+    if (FIREBASE_DB_URL.includes("PASTE_YOUR")) {
+      alert("Paste your Firebase Database URL into the code first!");
+      return;
+    }
     const val = parseInt(document.getElementById("secretInput").value);
     if (isNaN(val) || val < 2 || val > 96) {
       showToast("Choose a number between 2 and 96");
@@ -538,26 +458,43 @@
     }
     mySecret = val;
     myPass = modPow(G, mySecret, N);
-    document.getElementById("myPassDisplay").innerText = myPass;
+
+    // Publish our public pass to the room automatically
+    await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}/passes/${myUserId}.json`, {
+      method: "PUT",
+      body: JSON.stringify(myPass)
+    });
+
+    document.getElementById("secretSetupBox").classList.add("hidden");
     document.getElementById("workspace").classList.remove("hidden");
-    syncConnection();
     showToast("Secret number locked in");
+
+    // Start live sync loop
+    syncRoomData();
+    pollInterval = setInterval(syncRoomData, 2000);
   }
 
-  function syncConnection() {
-    if (!mySecret) return;
-    const friendPass = parseInt(document.getElementById("friendPassInput").value);
-    const banner = document.getElementById("statusBanner");
-    const statusText = document.getElementById("statusText");
+  async function syncRoomData() {
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}.json`);
+      const data = await res.json();
+      if (!data) return;
 
-    if (!isNaN(friendPass) && friendPass >= 1 && friendPass < N) {
-      sharedKey = modPow(friendPass, mySecret, N);
-      banner.classList.add("synced");
-      statusText.innerText = "Encrypted link synced";
-    } else {
-      sharedKey = null;
-      banner.classList.remove("synced");
-      statusText.innerText = "Waiting for friend's pass";
+      // 1. Check for friend's Room Pass automatically
+      if (data.passes) {
+        const otherUserIds = Object.keys(data.passes).filter(id => id !== myUserId);
+        if (otherUserIds.length > 0) {
+          friendPass = data.passes[otherUserIds[otherUserIds.length - 1]];
+          sharedKey = modPow(friendPass, mySecret, N);
+          document.getElementById("statusBanner").classList.add("synced");
+          document.getElementById("statusText").innerText = "Encrypted link synced";
+        }
+      }
+
+      // 2. Render live messages
+      renderMessages(data.messages || {});
+    } catch (err) {
+      console.error("Sync error:", err);
     }
   }
 
@@ -569,75 +506,124 @@
     });
   }
 
-  function lockAndSend() {
+  async function lockAndSend() {
     if (sharedKey === null) {
-      showToast("Add your friend's Room Pass first");
+      showToast("Wait for your friend to join & set their number");
       return;
     }
     const raw = document.getElementById("messageInput").value.trim();
     if (!raw) return;
 
     const encrypted = caesarCipher(raw, sharedKey, false);
-    messages.push({ sender: "You", cipher: encrypted, unlocked: false });
     document.getElementById("messageInput").value = "";
-    renderMessages();
+
+    await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}/messages.json`, {
+      method: "POST",
+      body: JSON.stringify({
+        senderId: myUserId,
+        cipher: encrypted,
+        burned: false,
+        timestamp: Date.now()
+      })
+    });
+
+    syncRoomData();
   }
 
-  function addReceivedMessage() {
-    const cipher = document.getElementById("cipherPasteInput").value.trim();
-    if (!cipher) return;
-    messages.push({ sender: "Friend", cipher: cipher, unlocked: false });
-    document.getElementById("cipherPasteInput").value = "";
-    renderMessages();
-  }
-
-  function toggleUnlock(index) {
+  async function unlockOnce(msgId) {
     if (sharedKey === null) {
-      showToast("Sync with your friend's pass to unlock");
+      showToast("Sync with friend first");
       return;
     }
-    messages[index].unlocked = !messages[index].unlocked;
-    renderMessages();
+    if (burnedMessageIds.has(msgId)) return;
+
+    // Burn any previously open message before opening a new one
+    if (currentlyUnlockedId && currentlyUnlockedId !== msgId) {
+      await burnMessage(currentlyUnlockedId);
+    }
+
+    currentlyUnlockedId = msgId;
+
+    // Immediately mark as burned in Firebase so it can never be unlocked again
+    await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}/messages/${msgId}/burned.json`, {
+      method: "PUT",
+      body: JSON.stringify(true)
+    });
+
+    syncRoomData();
   }
 
-  function copyCipher(text) {
-    navigator.clipboard.writeText(text);
-    showToast("Locked message copied");
+  async function burnMessage(msgId) {
+    burnedMessageIds.add(msgId);
+    if (currentlyUnlockedId === msgId) currentlyUnlockedId = null;
+
+    await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}/messages/${msgId}.json`, {
+      method: "PATCH",
+      body: JSON.stringify({ cipher: "DESTROYED", burned: true })
+    });
+
+    syncRoomData();
   }
 
   function copyInviteLink() {
-    const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}&pass=${myPass}`;
+    const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
     navigator.clipboard.writeText(url);
-    showToast("Invite link copied!");
+    showToast("Room invite link copied!");
   }
 
-  function switchTab(tab) {
-    document.getElementById("tabSend").classList.toggle("active", tab === "send");
-    document.getElementById("tabReceive").classList.toggle("active", tab === "receive");
-    document.getElementById("sendPanel").classList.toggle("hidden", tab !== "send");
-    document.getElementById("receivePanel").classList.toggle("hidden", tab !== "receive");
-  }
-
-  function renderMessages() {
+  function renderMessages(messagesObj) {
     const box = document.getElementById("chatBox");
-    if (messages.length === 0) return;
-    box.innerHTML = messages.map((m, idx) => {
-      const decrypted = sharedKey !== null ? caesarCipher(m.cipher, sharedKey, true) : "";
+    const entries = Object.entries(messagesObj);
+
+    if (entries.length === 0) {
+      box.innerHTML = `<div class="empty-state">Messages appear live and can only be unlocked once.</div>`;
+      return;
+    }
+
+    const wasAtBottom = box.scrollHeight - box.scrollTop <= box.clientHeight + 40;
+
+    box.innerHTML = entries.map(([id, m]) => {
+      const isMine = m.senderId === myUserId;
+      const isCurrentlyOpen = currentlyUnlockedId === id;
+      const isBurned = (m.burned && !isCurrentlyOpen) || burnedMessageIds.has(id) || m.cipher === "DESTROYED";
+
+      if (isBurned) {
+        return `
+          <div class="msg ${isMine ? 'mine' : ''}">
+            <div class="msg-top"><span>${isMine ? 'You' : 'Friend'}</span><span>Burned</span></div>
+            <div class="burned-text">🔥 Message unlocked once and destroyed.</div>
+          </div>
+        `;
+      }
+
+      if (isMine) {
+        return `
+          <div class="msg mine">
+            <div class="msg-top"><span>You (Sent Locked)</span></div>
+            <div class="cipher-text">${m.cipher}</div>
+          </div>
+        `;
+      }
+
+      // Friend's message
+      const decrypted = (isCurrentlyOpen && sharedKey !== null) ? caesarCipher(m.cipher, sharedKey, true) : "";
+
       return `
         <div class="msg">
           <div class="msg-top">
-            <span>${m.sender}</span>
-            <div class="msg-actions">
-              <button class="secondary pill-btn" style="padding: 3px 10px;" onclick="copyCipher('${m.cipher.replace(/'/g, "\\'")}')">Copy</button>
-              <button class="pill-btn" style="padding: 3px 10px;" onclick="toggleUnlock(${idx})">${m.unlocked ? "Lock" : "Unlock"}</button>
-            </div>
+            <span>Friend</span>
+            ${isCurrentlyOpen
+              ? `<button class="danger pill-btn" style="padding: 3px 10px;" onclick="burnMessage('${id}')">Lock & Burn</button>`
+              : `<button class="pill-btn" style="padding: 3px 10px;" onclick="unlockOnce('${id}')">Unlock (1x)</button>`
+            }
           </div>
           <div class="cipher-text">${m.cipher}</div>
-          ${m.unlocked ? `<div class="plain-text">${decrypted}</div>` : ""}
+          ${isCurrentlyOpen ? `<div class="plain-text">${decrypted}</div>` : ""}
         </div>
       `;
     }).join("");
-    box.scrollTop = box.scrollHeight;
+
+    if (wasAtBottom) box.scrollTop = box.scrollHeight;
   }
 </script>
 </body>
